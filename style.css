@@ -1,0 +1,92 @@
+:root {
+  --bg: #0f1115;
+  --card: #1a1f29;
+  --text: #e9eef5;
+  --muted: #97a3b6;
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% -10%, #29304233, transparent),
+              radial-gradient(1200px 600px at 110% 10%, #29304233, transparent),
+              var(--bg);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  padding: 24px;
+}
+
+/* ჰედერი/ფუთერი */
+.site-header, .site-footer {
+  text-align: center;
+}
+.site-header h1 {
+  margin: 0 0 4px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+.site-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* განლაგება */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 24px;
+}
+@media (max-width: 740px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* მიმე ბლოკი */
+.meme {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  margin: 0;
+  min-height: 280px;
+}
+
+.meme img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.02);
+}
+
+/* ზედდებული წარწერები */
+.caption {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  padding: 8px 12px;
+  text-align: center;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  line-height: 1.2;
+  /* თეთრი ტექსტი შავი კონტურით, რომ ყველგან გამოიკვეთოს */
+  color: #fff;
+  text-shadow:
+     0 1px 0 #000, 0 -1px 0 #000,
+     1px 0 0 #000, -1px 0 0 #000,
+     2px 2px 0 #000, -2px -2px 0 #000,
+     2px -2px 0 #000, -2px 2px 0 #000;
+  user-select: none;
+}
+
+/* ზედა/ქვედა პოზიციები */
+.caption-top    { top: 10px;  font-size: clamp(16px, 3.2vw, 28px); }
+.caption-bottom { bottom: 10px; font-size: clamp(18px, 3.6vw, 32px); }
